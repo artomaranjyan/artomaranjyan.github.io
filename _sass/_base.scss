@@ -324,6 +324,19 @@ ul.task-list input[type="checkbox"] {
     }
   }
 
+  .navbar-nav .nav-featured > .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32em;
+    white-space: nowrap;
+
+    > svg {
+      width: 1.13em;
+      height: auto;
+      flex: none;
+    }
+  }
+
   .navbar-brand.social {
     padding-bottom: 0;
     padding-top: 0;
@@ -698,12 +711,15 @@ a:focus {
 }
 
 .publication-name {
+  margin-bottom: 0;
   font-size: 1rem;
   color: var(--global-text-color-light);
 }
 
-.about-page .publication-name {
-  margin-bottom: 0;
+@media (min-width: 576px) {
+  .about-page > .post-header {
+    margin-bottom: 1.15rem;
+  }
 }
 
 .profile-contact-icons {

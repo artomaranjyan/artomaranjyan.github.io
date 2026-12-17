@@ -33,7 +33,7 @@ og_image_alt: At matched token budgets, PipeTempo has lower validation loss at t
 
 <p class="pt-headline">At large batch sizes, the benefit of more frequent updates can outweigh the cost of stale gradients.</p>
 
-In GPU-rich settings, the batch size needed for high throughput can exceed the **critical batch size** ([McCandlish et al., 2018](https://arxiv.org/abs/1812.06162)). Under a fixed token budget, the reduction in gradient noise may no longer compensate for fewer optimizer steps, and validation loss can increase ([Bergsma et al., 2025](https://arxiv.org/abs/2505.13738)).
+In GPU-rich settings, the batch size needed for high throughput can exceed the **critical batch size** <cite>([McCandlish et al., 2018](https://arxiv.org/abs/1812.06162))</cite>. Under a fixed token budget, the reduction in gradient noise may no longer compensate for fewer optimizer steps, and validation loss can increase <cite>([Bergsma et al., 2025](https://arxiv.org/abs/2505.13738))</cite>.
 
 For a pipeline with $$S$$ stages and $$b$$ sequences per microbatch, we compare schedules at the same **concurrent batch size** $$B = S b$$. Our synchronous baseline uses all $$B$$ sequences per optimizer step. Asynchronous 1F1B lets us reduce the batch size per update without changing the pipeline depth or microbatch size.
 
@@ -83,15 +83,16 @@ $$B^5$$ is the last backward pass that needs v0. It also completes the next accu
 
 <h2 id="cite">Citation</h2>
 
-<pre class="pt-citation" aria-label="BibTeX citation"><code>{% raw %}@inproceedings{maranjyan2027pipetempo,
-  title     = {{PipeTempo}: Stagewise Accumulation for
-               Asynchronous Pipeline-Parallel Training},
-  author    = {Maranjyan, Artavazd and Zmushko, Philip and
-               Alistarh, Dan and Cevher, Volkan},
-  booktitle = {The Fifteenth International Conference on
-               Learning Representations},
-  year      = {2027},
-  url       = {https://openreview.net/forum?id=xbvCochW6y}
-}{% endraw %}</code></pre>
+<div class="pt-citation" role="region" aria-label="BibTeX citation">
+{% highlight bibtex %}{% raw %}
+@inproceedings{maranjyan2027pipetempo,
+  title={{PipeTempo}: Stagewise Accumulation for Asynchronous Pipeline-Parallel Training},
+  author={Maranjyan, Artavazd and Zmushko, Philip and Alistarh, Dan and Cevher, Volkan},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027},
+  url={https://openreview.net/forum?id=xbvCochW6y}
+}
+{% endraw %}{% endhighlight %}
+</div>
 
 </div>

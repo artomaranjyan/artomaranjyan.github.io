@@ -45,8 +45,40 @@
 .pt-article mjx-container[jax="SVG"] { font-size: .9em; }
 .pt-window-rule { font-size: 1.2em; }
 .pt-article > h2 { margin: 2.7rem 0 .8rem; font-size: clamp(1.4rem, 3vw, 1.85rem); line-height: 1.2; scroll-margin-top: 5rem; letter-spacing: -.03em; }
-.pt-article .pt-citation { margin: 0 0 1.3rem; padding: .85rem 1rem; overflow-x: auto; border: 1px solid var(--pt-line); border-radius: 8px; background: var(--pt-surface); color: var(--global-text-color); font-size: clamp(.74rem, 2.3vw, .9rem); line-height: 1.5; }
-.pt-citation code { color: inherit; }
+.pt-article cite { font-size: .88em; font-style: normal; white-space: nowrap; color: var(--pt-muted); }
+.pt-article cite a { color: var(--pt-accent); font-weight: 400; }
+.pt-citation {
+  --bib-type: #354c80;
+  --bib-field: #176467;
+  --bib-value: #a3233f;
+}
+html[data-theme="dark"] .pt-citation {
+  --bib-type: #a9bffd;
+  --bib-field: #87d6cc;
+  --bib-value: #ffabb4;
+}
+.pt-citation figure.highlight { background: transparent; }
+.pt-citation pre {
+  padding: .85rem 1rem;
+  border: 0;
+  background: var(--pt-surface);
+  color: var(--global-text-color);
+  font-size: .8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pt-citation pre code, .pt-citation .highlight .p { color: inherit; }
+.pt-citation .highlight .nc { color: var(--bib-type); font-weight: 600; }
+.pt-citation .highlight .nl { color: var(--pt-accent); font-weight: 600; }
+.pt-citation .highlight .na { color: var(--bib-field); }
+.pt-citation .highlight .s { color: var(--bib-value); }
+.pt-citation .code-display-wrapper .copy { top: .45rem; right: .6rem; color: var(--pt-muted); opacity: 1; }
+.pt-citation .code-display-wrapper .copy:is(:hover, :focus-visible) { color: var(--pt-accent); }
+@media (max-width: 440px) {
+  .pt-citation pre { padding: .7rem 2vw; font-size: clamp(.75rem, 3.6vw, .8125rem); }
+  .pt-citation .code-display-wrapper .copy { top: -2.65rem; right: 0; min-width: 2rem; min-height: 2rem; background: transparent; }
+}
 .pt-paper-figure { border: 1px solid var(--pt-line); border-radius: 10px; overflow: hidden; margin: 1.7rem 0; background: var(--pt-surface); }
 .pt-paper-figure img { width: 100%; height: auto; display: block; margin-inline: auto; background: #fff; }
 .pt-paper-figure figcaption { border-top: 1px solid var(--pt-line); padding: .8rem 1rem; color: var(--pt-muted); font-size: .83rem; line-height: 1.55; }
