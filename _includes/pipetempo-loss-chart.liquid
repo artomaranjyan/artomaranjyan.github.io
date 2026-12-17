@@ -1,0 +1,33 @@
+<figure class="pt-paper-figure pt-loss-chart" id="validation-loss" data-pt-loss-chart>
+  <div class="pt-loss-inner" hidden>
+    <div class="pt-loss-heading">
+      <h3>Validation loss after 2.71B tokens per run</h3>
+      <span>Lower is better</span>
+    </div>
+    <div class="pt-loss-plot" aria-label="Validation loss by concurrent batch size"></div>
+    <div class="pt-loss-readout">
+      <div class="pt-loss-readout-heading">
+        <span>Batch <strong data-pt-loss-batch></strong></span>
+        <span>Hover or tap a batch to compare</span>
+      </div>
+      <dl class="pt-loss-values" data-pt-loss-values></dl>
+    </div>
+  </div>
+  <a class="pt-loss-fallback" href="{{ '/assets/img/pipetempo/figure-1.png' | relative_url }}">
+    <img
+      src="{{ '/assets/img/pipetempo/figure-1.png' | relative_url }}"
+      alt="Validation loss increases with concurrent batch size in this experiment. Synchronous training has the lowest loss at 1,024 sequences and PipeTempo at 4,096."
+      width="792"
+      height="528"
+      loading="lazy"
+    >
+  </a>
+  <figcaption>
+    <strong>Figure 1.</strong> We trained SmolLM2-135M on FineWeb-Edu with Muon and emulated the delays of an eight-stage pipeline.
+    Each point shows the best validation loss across the learning rates we tested, with one random seed.
+    PipeTempo uses selective weight prediction and PipeDream uses error feedback.
+  </figcaption>
+  <script type="application/json" data-pt-loss-points>
+    {{ site.data.pipetempo_figure_1 | jsonify }}
+  </script>
+</figure>

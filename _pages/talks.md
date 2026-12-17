@@ -3,13 +3,46 @@ layout: talks
 permalink: /talks/
 title: Talks
 description:
-nav: true
+nav: false
+search_nav: true
 nav_order: 5
 ---
 
 ## 2026
 
-<ol reversed="" start="35">
+<ol reversed="" start="36">
+  <li>
+    <div class="event-line">
+      <span><strong><a href="https://neurips.cc/Conferences/2026">NeurIPS 2026</a></strong></span>
+      <span class="event-date">December 8–11, 2026</span>
+    </div>
+    <div class="event-place">ICC Sydney · Sydney, Australia</div>
+    <div class="event-content">
+      Main conference posters:
+      <ul>
+        <li>
+          <strong>LOSCAR-SGD: Local SGD with Communication-Computation Overlap and Delay-Corrected Sparse Model Averaging</strong>
+          · Dec 8 [<a href="{{ '/assets/pdf/posters/Loscar_NeurIPS2026.pdf' | relative_url }}">poster</a>]
+        </li>
+        <li>
+          <strong>Rescaled Asynchronous SGD: Optimal Distributed Optimization under Data and System Heterogeneity</strong>
+          · Dec 10 [<a href="{{ '/assets/pdf/posters/RASGD_NeurIPS2026.pdf' | relative_url }}">poster</a>]
+        </li>
+      </ul>
+      Workshop posters:
+      <ul>
+        <li>
+          <a href="https://collaborative-open-decentralized-fomo.github.io/">CODEC-FM</a> · Dec 11:
+          <strong>LOSCAR-SGD</strong> and <strong>Rescaled Asynchronous SGD</strong>
+        </li>
+        <li>
+          <a href="https://opt-ml.org/papers.html">OPT 2026</a> · Dec 11:
+          <strong>Rennala MVR: Improved Time Complexity for Parallel Stochastic Optimization via Momentum Variance Reduction</strong>
+          [<a href="https://arxiv.org/abs/2605.08871">paper</a>]
+        </li>
+      </ul>
+    </div>
+  </li>
   <li>
     <div class="event-line">
       <span

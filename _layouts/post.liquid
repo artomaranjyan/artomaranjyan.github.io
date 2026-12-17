@@ -15,50 +15,72 @@ layout: default
 {% assign url_beginning = page.url | slice: 0, 6 %}
 
 <div class="post">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-meta">
-      Created in {{ page.date | date: '%B %d, %Y' }}
-      {% if page.author %}by {{ page.author }}{% endif %}
-      {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
-      {% if page.meta %}• {{ page.meta }}{% endif %}
-    </p>
-    <p class="post-tags">
-      {% if url_beginning == '/blog/' %}
-        <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-      {% else %}
-        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
+  <header class="post-header{% if page.title_mark %} post-header-marked{% endif %}">
+    {% if page.title_mark %}
+      {% assign title_name = page.title | split: ': ' | first %}
+      {% assign title_prefix = title_name | append: ': ' %}
+      <h1 class="post-title post-title-static">
+        <span class="post-title-name">{% include {{ page.title_mark }} %}{{ title_name | escape }}<span class="sr-only">:</span></span>
+        <span class="post-title-subject">{{ page.title | remove_first: title_prefix | escape }}</span>
+      </h1>
+    {% else %}
+      <h1 class="post-title{% if page.simple_byline %} post-title-static{% endif %}">{{ page.title }}</h1>
+    {% endif %}
+    {% if page.simple_byline %}
+      {% if page.author %}
+        <p class="post-byline">{{ page.author | escape }}</p>
       {% endif %}
-      {% if tags != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for tag in page.tags %}
-          {% if url_beginning == '/blog/' %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
-          {% else %}
-            <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
-          {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
+      <p class="post-meta">
+        {% if page.paper %}
+          <a class="post-paper-link" href="{{ page.paper.url | escape }}">{{ page.paper.title | escape }}</a>
+          <span aria-hidden="true">·</span>
+        {% endif %}
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time>
+      </p>
+    {% else %}
+      <p class="post-meta">
+        Created in {{ page.date | date: '%B %d, %Y' }}
+        {% if page.author %}by {{ page.author }}{% endif %}
+        {% if page.last_updated %}, last updated in {{ page.last_updated | date: '%B %d, %Y' }}{% endif %}
+        {% if page.meta %}• {{ page.meta }}{% endif %}
+      </p>
+      <p class="post-tags">
+        {% if url_beginning == '/blog/' %}
+          <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}"> <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
+        {% else %}
+          <i class="fa-solid fa-calendar fa-sm"></i> {{ year }}
+        {% endif %}
+        {% if tags != '' %}
+          &nbsp; &middot; &nbsp;
+          {% for tag in page.tags %}
+            {% if url_beginning == '/blog/' %}
+              <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}"> <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
+            {% else %}
+              <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}
+            {% endif %}
+            {% unless forloop.last %}
+              &nbsp;
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
 
-      {% if categories != '' %}
-        &nbsp; &middot; &nbsp;
-        {% for category in page.categories %}
-          {% if url_beginning == '/blog/' %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl}}">
-              <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}
-            </a>
-          {% else %}
-            <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
-          {% endif %}
-          {% unless forloop.last %}
-            &nbsp;
-          {% endunless %}
-        {% endfor %}
-      {% endif %}
-    </p>
+        {% if categories != '' %}
+          &nbsp; &middot; &nbsp;
+          {% for category in page.categories %}
+            {% if url_beginning == '/blog/' %}
+              <a href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl}}">
+                <i class="fa-solid fa-tag fa-sm"></i> {{ category -}}
+              </a>
+            {% else %}
+              <i class="fa-solid fa-tag fa-sm"></i> {{ category }}
+            {% endif %}
+            {% unless forloop.last %}
+              &nbsp;
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
+      </p>
+    {% endif %}
   </header>
 
   <article class="post-content">

@@ -3,6 +3,9 @@ module.exports = {
   css: ["_site/assets/css/*.css"],
   output: "_site/assets/css/",
   skippedContentGlobs: ["_site/assets/**/*.html"],
-  // Medium Zoom adds these classes at runtime from its external script.
-  safelist: ["medium-zoom-overlay", "medium-zoom-image--opened"],
+  safelist: {
+    standard: ["medium-zoom-overlay", "medium-zoom-image--opened"],
+    // The chart builds series class names at runtime. MathJax inserts its own elements.
+    greedy: [/^pt-loss-key-/, /^mjx-container$/],
+  },
 };

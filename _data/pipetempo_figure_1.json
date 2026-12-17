@@ -1,0 +1,29 @@
+{
+  "batches": [1024, 1472, 2048, 2880, 4096],
+  "loss_guides": [
+    ["sync", 1024],
+    ["tempo", 2048],
+    ["tempo", 2880],
+    ["tempo", 4096],
+    ["dream", 4096],
+    ["sync", 4096]
+  ],
+  "series": {
+    "tempo": {
+      "name": "PipeTempo",
+      "points": [{ "loss": "2.8536" }, { "loss": "2.8597" }, { "loss": "2.8676" }, { "loss": "2.8826" }, { "loss": "2.9068" }]
+    },
+    "sync": {
+      "name": "Synchronous",
+      "points": [{ "loss": "2.8475" }, { "loss": "2.8623" }, { "loss": "2.8846" }, { "loss": "2.9183" }, { "loss": "2.9675" }]
+    },
+    "dream": {
+      "name": "PipeDream",
+      "points": [{ "loss": "2.8492" }, { "loss": "2.8570" }, { "loss": "2.8735" }, { "loss": "2.8951" }, { "loss": "2.9318" }]
+    },
+    "twobw": {
+      "name": "PipeDream-2BW",
+      "points": [{ "loss": "2.893" }, { "loss": "2.927" }, { "loss": "2.976" }, null, { "loss": "3.155", "off_scale": true }]
+    }
+  }
+}

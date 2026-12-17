@@ -13,10 +13,10 @@ layout: default
       {% endif %}
     </h1>
     <p class="desc publication-name">{{ page.subtitle }}</p>
-    {% if site.email %}
-      <p class="about-email">
-        <a href="mailto:{{ site.email | escape }}">{{ site.email }}</a>
-      </p>
+    {% if page.permalink == '/' and site.enable_navbar_social %}
+      <div class="profile-contact-icons profile-contact-icons-mobile d-md-none" role="group" aria-label="Contact links">
+        {% include social.liquid %}
+      </div>
     {% endif %}
   </header>
 
@@ -32,7 +32,20 @@ layout: default
         {% endif %}
         {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
       30vw, 88px{% endcapture %}
-        {% include figure.liquid loading="eager" path=profile_image_path zoom_path=profile_zoom_path class=profile_image_class sizes=sizes alt="Arto Maranjyan" cache_bust=true portrait_zoom=true width="3718" height="3226" %}
+        {% assign contact_caption = null %}
+        {% if site.email or page.cv_url %}
+          {% capture contact_caption %}
+            <span class="profile-photo-links">
+              {% if site.email %}
+                <a href="mailto:{{ site.email | escape }}">{{ site.email }}</a>
+              {% endif %}
+              {% if page.cv_url %}
+                <a class="profile-cv-link" href="{{ page.cv_url | relative_url }}"><i class="ti ti-file-text" aria-hidden="true"></i><span>CV</span></a>
+              {% endif %}
+            </span>
+          {% endcapture %}
+        {% endif %}
+        {% include figure.liquid loading="eager" path=profile_image_path zoom_path=profile_zoom_path class=profile_image_class sizes=sizes alt="Arto Maranjyan" cache_bust=true portrait_zoom=true width="3718" height="3226" caption=contact_caption %}
       {% endif %}
     </div>
   {% endif %}
@@ -41,9 +54,10 @@ layout: default
 
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">Recent News</a>
-      </h2>
+      <div class="profile-section-heading">
+        <h2 id="recent-news">Recent News</h2>
+        <a href="{{ '/news/' | relative_url }}">All news <span aria-hidden="true">→</span></a>
+      </div>
       {% include news.liquid limit=true %}
     {% endif %}
 
@@ -57,10 +71,26 @@ layout: default
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a>
-      </h2>
+      <div class="profile-section-heading">
+        <h2 id="selected-publications">Selected Publications</h2>
+        <a href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">→</span></a>
+      </div>
       {% include selected_papers.liquid %}
+    {% endif %}
+
+    {% if page.talk_highlights %}
+      <div class="profile-section-heading">
+        <h2 id="selected-talks">Selected Talks and Posters</h2>
+        <a href="{{ '/talks/' | relative_url }}">All talks and posters <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="profile-talks">
+        {% for item in page.talk_highlights %}
+          <li>
+            <span>{{ item.title | escape }}</span>
+            <small>{{ item.kind | escape }} · {{ item.venue | escape }} · {{ item.date | escape }}</small>
+          </li>
+        {% endfor %}
+      </ul>
     {% endif %}
 
     <!-- Social -->

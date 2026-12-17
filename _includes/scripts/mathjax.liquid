@@ -1,5 +1,9 @@
 {% if site.enable_math %}
   {% unless page.pseudocode %}
+    {% assign mathjax_bundle = 'js' %}
+    {% if page.mathjax_output == 'svg' %}
+      {% assign mathjax_bundle = 'tex_svg' %}
+    {% endif %}
     <!-- MathJax -->
     <script type="text/javascript">
       window.MathJax = {
@@ -12,8 +16,8 @@
       defer
       type="text/javascript"
       id="MathJax-script"
-      src="{{ site.third_party_libraries.mathjax.url.js }}"
-      integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
+      src="{{ site.third_party_libraries.mathjax.url[mathjax_bundle] }}"
+      integrity="{{ site.third_party_libraries.mathjax.integrity[mathjax_bundle] }}"
       crossorigin="anonymous"
     ></script>
     <script

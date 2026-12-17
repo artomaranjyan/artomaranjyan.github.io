@@ -1,0 +1,52 @@
+<section class="pt-explorer{% if include.method == 'synchronous' %} pt-sync-explorer{% endif %}" id="{{ include.id | escape }}" data-pipetempo-explorer data-pt-method="{{ include.method | default: '' | escape }}">
+  <div class="pt-explorer-heading">
+    <h3 data-pt-title>{{ include.title | escape }}</h3>
+    {% unless include.method %}<button class="pt-button pt-present" type="button" data-pt-action="present" aria-pressed="false">Present ↗</button>{% endunless %}
+  </div>
+  {% if include.method == 'synchronous' %}
+  <p class="pt-explorer-intro">The pipeline processes one batch at a time. The animation repeats after the last backward pass.</p>
+  {% else %}
+  <p class="pt-explorer-intro">Hover over or tap a backward pass to inspect local staleness and weight versions.</p>
+  {% endif %}
+  <div class="pt-transport">
+    <button class="pt-button pt-button-primary" type="button" data-pt-action="play">Pause</button>
+    <div class="pt-scrubber">
+      <label data-pt-time-label>Time <output data-pt-output="time"></output></label>
+      <input data-pt-control="time" type="range" min="0" step="1" value="0">
+    </div>
+    {% unless include.method %}
+    <label class="pt-control">Schedule
+      <select data-pt-control="method">
+        <option value="pipedream">PipeDream</option>
+        <option value="2bw">PipeDream-2BW</option>
+        <option value="pipetempo">PipeTempo</option>
+        <option value="synchronous">Synchronous 1F1B</option>
+      </select>
+    </label>
+    {% endunless %}
+  </div>
+
+  <div class="pt-legend" aria-label="Schedule legend">
+    <span><span class="pt-swatch pt-forward" aria-hidden="true">F</span>Forward</span>
+    <span><span class="pt-swatch pt-backward" aria-hidden="true">B</span>Backward</span>
+    <span><i class="pt-accum" aria-hidden="true"><i class="pt-accum-segment pt-accum-filled"></i><i class="pt-accum-segment pt-accum-filled"></i><i class="pt-accum-segment"></i></i><span data-pt-accum-label>Gradient accumulation (full bar = update)</span></span>
+  </div>
+  <div class="pt-timeline-wrap" tabindex="0" role="group">
+    <div class="pt-timeline" data-pt-timeline></div>
+  </div>
+
+  <p class="pt-narration" data-pt-output="narration"></p>
+  {% unless include.method %}
+  <div class="pt-memory-heading"><h4>Stored weight versions</h4><span>The outline marks the current weights.</span></div>
+  <div class="pt-stage-panels" data-pt-stages></div>
+  {% endunless %}
+  <p class="pt-explorer-footnote">Superscripts index microbatches. The diagram assumes equal forward and backward times and omits weight prediction and error feedback.</p>
+  <p class="pt-screenreader-status" data-pt-output="status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <noscript>
+    {% if include.method == 'synchronous' %}
+    <img class="pt-static-fallback" src="{{ '/assets/img/pipetempo/synchronous-1f1b.png' | relative_url }}" alt="Synchronous 1F1B with four stages. All backward passes for one batch finish before the next batch starts.">
+    {% else %}
+    <img class="pt-static-fallback" src="{{ '/assets/img/pipetempo/figure-2.png' | relative_url }}" alt="Four-stage PipeTempo schedule. The input stage accumulates three gradients. The output stage updates after every backward pass.">
+    {% endif %}
+  </noscript>
+</section>

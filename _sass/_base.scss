@@ -313,9 +313,10 @@ ul.task-list input[type="checkbox"] {
     }
   }
 
-  .navbar-nav .nav-item.active > .nav-link {
+  .navbar-nav .nav-item.active > .nav-link,
+  .navbar-nav .nav-item.nav-featured > .nav-link {
     background-color: inherit;
-    font-weight: bolder;
+    font-weight: 700;
     color: var(--global-theme-color);
 
     &:hover {
@@ -383,7 +384,6 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-#light-toggle,
 #search-toggle {
   padding: 0;
   border: 0;
@@ -392,6 +392,28 @@ ul.task-list input[type="checkbox"] {
 
   &:hover {
     color: var(--global-hover-color);
+  }
+}
+
+#navbar #light-toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font-size: 0.95rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--global-card-bg-color);
+    color: var(--global-theme-color);
   }
 }
 
@@ -668,6 +690,13 @@ a:focus {
   }
 }
 
+.post-title.post-title-static {
+  width: auto;
+  white-space: normal;
+  animation: none;
+  transform: none;
+}
+
 .publication-name {
   font-size: 1rem;
   color: var(--global-text-color-light);
@@ -677,14 +706,114 @@ a:focus {
   margin-bottom: 0;
 }
 
-.about-email {
+.profile-contact-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.3rem;
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 0.25rem;
+    color: var(--global-text-color);
+    font-size: 1rem;
+    line-height: 1;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
+.about-page .profile figcaption {
+  margin: 0.65rem 0 0;
+}
+
+.profile-photo-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.8rem;
   font-size: 0.9rem;
   line-height: 1.45;
-  margin: 0.35rem 0 1rem;
-  overflow-wrap: anywhere;
+
+  a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .profile-cv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    text-decoration: none;
+
+    span {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
+
+.profile-contact-icons-mobile {
+  margin-top: 0.35rem;
+}
+
+.profile-contact-icons-page {
+  margin-bottom: 0.85rem;
+}
+
+.profile-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  margin: 1.4rem 0 0.6rem;
+
+  h2 {
+    margin: 0;
+  }
+
+  a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.post-byline {
+  margin-bottom: 0.25rem;
+  font-size: 0.98rem;
+}
+
+.profile-talks {
+  list-style: none;
+  padding: 0;
+
+  li + li {
+    margin-top: 0.7rem;
+  }
+
+  small {
+    display: block;
+    color: var(--global-text-color-light);
+  }
 }
 
 @media (max-width: 575.98px) {
+  #navbar .navbar-brand {
+    font-size: 1.05rem;
+    margin-right: 0.45rem;
+  }
+
   .about-page {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 88px;
@@ -709,18 +838,27 @@ a:focus {
       margin: 0;
     }
 
-    .about-email {
-      margin-bottom: 0;
-    }
-
     > .profile {
       display: contents;
 
       > figure {
+        display: contents;
+      }
+
+      .portrait-zoom {
         grid-column: 2;
         grid-row: 1;
         align-self: center;
-        margin: 0;
+      }
+
+      figcaption {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        text-align: left;
+      }
+
+      .profile-photo-links {
+        justify-content: flex-start;
       }
 
       img {
@@ -732,8 +870,8 @@ a:focus {
 
     > article {
       grid-column: 1 / -1;
-      grid-row: 2;
-      margin-top: 1.5rem;
+      grid-row: 3;
+      margin-top: 1.25rem;
       min-width: 0;
     }
   }

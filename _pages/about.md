@@ -1,6 +1,6 @@
 ---
 layout: about
-title: About
+title: Arto Maranjyan
 permalink: /
 subtitle: "In papers: Artavazd Maranjyan"
 
@@ -14,6 +14,17 @@ news: true # includes a list of news items
 latest_posts: false # includes a list of the newest posts
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
+cv_url: /cv/
+
+talk_highlights:
+  - title: "Rescaled Asynchronous SGD: Optimal Distributed Optimization under Data and System Heterogeneity"
+    kind: Poster
+    venue: Swiss Optimization Symposium
+    date: August 2026
+  - title: "Controlling Delay in Asynchronous SGD: Optimality for Any Data Regime"
+    kind: Talk
+    venue: ICLR 2026 Workshop on Protocol Learning
+    date: April 2026
 ---
 
 I am an **EPFL AI Center and Swiss AI Initiative Postdoctoral Fellow**.
@@ -25,5 +36,3 @@ I develop algorithms with **provable convergence and complexity guarantees** to 
 
 Before joining EPFL, I received my PhD in Computer Science from **KAUST**, where I was advised by [Peter Richtárik](https://scholar.google.com/citations?user=pGh242UAAAAJ&hl=en).
 I received my MSc and BSc degrees from Yerevan State University.
-
-Outside academia, I enjoy dancing bachata, playing [board games](https://boardgamearena.com/player?id=96502891), ultimate frisbee, and foosball.
