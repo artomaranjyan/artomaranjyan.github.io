@@ -8,6 +8,7 @@ permalink: /pipetempo/
 description: PipeTempo lets each stage choose its own gradient accumulation window. We show how to limit local staleness to one update and store at most two weight versions per stage.
 date: 2026-12-18
 author: Artavazd Maranjyan, Philip Zmushko, Dan Alistarh, and Volkan Cevher
+equal_first_authors: 2
 simple_byline: true
 paper:
   title: ICLR 2027

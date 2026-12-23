@@ -28,7 +28,23 @@ layout: default
     {% endif %}
     {% if page.simple_byline %}
       {% if page.author %}
-        <p class="post-byline">{{ page.author | escape }}</p>
+        {% if page.equal_first_authors %}
+          {% assign byline_names = page.author | split: ', ' %}
+          <p class="post-byline mb-0">
+            {% for name in byline_names %}
+              <span class="text-nowrap">
+                {{- name | escape -}}
+                {%- if forloop.index <= page.equal_first_authors -%}
+                  <sup aria-hidden="true">*</sup><span class="sr-only"> (equal contribution)</span>
+                {%- endif -%}
+              </span>
+              {%- unless forloop.last %}, {% endunless %}
+            {% endfor %}
+          </p>
+          <p class="post-meta mb-2" aria-hidden="true"><sup>*</sup> Equal contribution</p>
+        {% else %}
+          <p class="post-byline">{{ page.author | escape }}</p>
+        {% endif %}
       {% endif %}
       <p class="post-meta">
         {% if page.paper %}
